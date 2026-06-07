@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  checkagain:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - FREELLAPI_URL=http://freellmapi:8080  # Adjust to your FreeLLMAPI service URL
+      - FREELLAPI_API_KEY=your_freellmapi_key_here
+      - FREELLM_MODEL=llama3
+      - GITHUB_TOKEN=your_github_token_here
+      - WEBHOOK_SECRET=your_webhook_secret_here
+      - PORT=3000
+    restart: unless-stopped
+    # Assuming FreeLLMAPI is in the same docker network
+    # If FreeLLMAPI is running in the same docker-stack, we can use the service name
+    # Otherwise, use the actual URL (e.g., https://freellm.aldof.duckdns.org)
+    # For local development, you might want to use host.docker.internal or the host's IP
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Uncomment the following if you want to run FreeLLMAPI from the same compose file
+  # (Note: This assumes you have the FreeLLMAPI docker-compose setup available.
+  # You might prefer to use the existing FreeLLMAPI service in your docker-stack.)
+  # freellmapi:
+  #   image: yourfreellmapi/image:tag
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - ... (FreeLLMAPI specific env vars)
